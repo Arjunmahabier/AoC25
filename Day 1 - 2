@@ -1,0 +1,51 @@
+import math
+
+def decodeer_cirkelcode(invoer_bestand_pad):
+    lp = 50 
+    hits = 0
+    cirkel = 100
+    
+    try:
+        with open(invoer_bestand_pad, 'r') as f:
+            instructies = f.readlines()
+    except:
+        return -1 
+
+    for regel in instructies:
+        regel = regel.strip().upper()
+        if not regel: continue
+        
+        richting = regel[0]
+        oude_lp = lp
+        
+        try:
+            aantal = int(regel[1:])
+        except ValueError:
+            continue
+            
+        stap = aantal if richting == 'R' else -aantal if richting == 'L' else 0
+        if stap == 0: continue
+            
+        nieuwe_lp = oude_lp + stap
+
+        if stap > 0:
+            k_min = math.floor(oude_lp / cirkel) + 1
+            k_max = math.floor(nieuwe_lp / cirkel)
+            
+            if k_max >= k_min:
+                hits += (k_max - k_min + 1)
+                
+        elif stap < 0:
+            k_max = math.floor((oude_lp - 1) / cirkel) 
+            k_min = math.ceil(nieuwe_lp / cirkel)
+            
+            if k_max >= k_min:
+                hits += (k_max - k_min + 1)
+        
+        lp = nieuwe_lp
+
+    return hits
+
+pad_naar_invoer = r"C:\Users\Arjun\Downloads\input.txt" 
+totaal_nul_hits = decodeer_cirkelcode(pad_naar_invoer)
+print(f"Het aantal keer dat de positie op 0 is uitgekomen, is: {totaal_nul_hits}")
