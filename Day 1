@@ -1,0 +1,71 @@
+def decodeer_cirkelcode(invoer_bestand_pad):
+    """
+    Ontcijfert de code door de bewegingen op een cirkel 0-99 te simuleren 
+    en telt hoe vaak de positie op 0 terechtkomt.
+    """
+    
+    # 1. Initialisatie (Nu binnen de functie, dit is essentieel)
+    huidige_positie = 50 # Startpositie
+    nul_hits = 0
+    cirkel_grootte = 100
+    instructies = [] # Initialisatie van de lijst is nodig
+
+    # 2. Lees het bestand in
+    try:
+        with open(invoer_bestand_pad, 'r') as f:
+            instructies = f.readlines()
+            
+    except FileNotFoundError:
+        # Dit is de correcte f-string syntaxis
+        print(f"Fout: Bestand niet gevonden op pad: {invoer_bestand_pad}") 
+        return -1 # Geeft -1 terug bij een fout
+
+    # 3. Verwerk Instructies (De for-lus en alles erin moet correct ingesprongen zijn)
+    for regel in instructies:
+        # Alles in deze lus wordt uitgevoerd voor ELKE regel in de input.
+        
+        regel = regel.strip().upper()
+
+        if not regel:
+            continue
+
+        # CORRECTIE 1: Gebruik [0] om het eerste teken (richting) op te halen
+        richting = regel[0] 
+        
+        try:
+            aantal_stappen = int(regel[1:])
+        except ValueError:
+            print(f"Waarschuwing: Ongeldig aantal stappen in regel '{regel}'. Overslaan.")
+            continue
+            
+        # 4. Bepaal de stapgrootte en los de 'elif' inspringfout op
+        if richting == 'R':
+            stap_grootte = aantal_stappen
+        # CORRECTIE 2: 'elif' op hetzelfde inspringniveau als 'if'
+        elif richting == 'L':
+            stap_grootte = -aantal_stappen
+        else:
+            # CORRECTIE 3: Correcte inspringing voor de 'else'-tak
+            print(f"Waarschuwing: Onbekende richting in regel '{regel}'. Overslaan.")
+            continue
+            
+        # 5. Positie Update en Hit tellen (Moet IN de for-lus staan)
+        
+        nieuwe_positie = (huidige_positie + stap_grootte) % cirkel_grootte
+
+        # CORRECTIE 4: Juiste inspringing voor het if-blok
+        if nieuwe_positie == 0:
+            nul_hits += 1
+
+        huidige_positie = nieuwe_positie
+
+    # 6. Resultaat (Moet binnen de functie, maar buiten de for-lus staan)
+    return nul_hits
+
+# --- AANROEP ---
+
+# Je hebt hier een 'r' (raw string) gebruikt om de backslashes te hanteren, wat goed is.
+pad_naar_invoer = r"C:\Users\Arjun\Downloads\input.txt" 
+totaal_nul_hits = decodeer_cirkelcode(pad_naar_invoer)
+
+print(f"Het aantal keer dat de positie op 0 is uitgekomen, is: **{totaal_nul_hits}**")
