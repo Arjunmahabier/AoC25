@@ -29,7 +29,6 @@ def decodeer_cirkelcode(invoer_bestand_pad):
         if not regel:
             continue
 
-        # CORRECTIE 1: Gebruik [0] om het eerste teken (richting) op te halen
         richting = regel[0] 
         
         try:
@@ -41,11 +40,9 @@ def decodeer_cirkelcode(invoer_bestand_pad):
         # 4. Bepaal de stapgrootte en los de 'elif' inspringfout op
         if richting == 'R':
             stap_grootte = aantal_stappen
-        # CORRECTIE 2: 'elif' op hetzelfde inspringniveau als 'if'
         elif richting == 'L':
             stap_grootte = -aantal_stappen
         else:
-            # CORRECTIE 3: Correcte inspringing voor de 'else'-tak
             print(f"Waarschuwing: Onbekende richting in regel '{regel}'. Overslaan.")
             continue
             
